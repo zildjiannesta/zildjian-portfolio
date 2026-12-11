@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zildjian Putra Pratama Annesta — Software Engineer</title>
+<meta name="description" content="Portofolio Zildjian Putra Pratama Annesta — Software Engineer untuk produk web dan mobile: pengembangan Flutter, quality assurance, dan project support.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%231747c9%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f1f0ec; --ink:#141414; --mute:#73716b; --line:#dcdad3; --blue:#1747c9; --card:#f8f7f4;
+    --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --pad:clamp(20px,3vw,40px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  .lenis.lenis-stopped{overflow:hidden}
+  [data-lenis-prevent]{overscroll-behavior:contain}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  em{font-style:normal;color:var(--blue)}
+  ::selection{background:var(--blue);color:#fff}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+
+  /* header */
+  .top{position:fixed;top:14px;left:var(--pad);right:var(--pad);z-index:30;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+  .pill{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;border-radius:99px;background:rgba(248,247,244,.82);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:500;transition:background .3s,color .3s}
+  .pill:hover{background:#fff}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  .top nav{display:flex;gap:6px}
+  .pill.solid{background:var(--ink);color:var(--bg)}
+  .pill.solid:hover{background:var(--blue)}
+
+  /* reveal primitives */
+  .line-mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+  .line-mask > span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*1ms)}
+  .on .line-mask > span,.line-mask.on > span{transform:none}
+  .up{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0)*1ms)}
+  .on .up,.up.on{opacity:1;transform:none}
+
+  /* hero */
+  .hero{position:relative;height:150svh}
+  .hero .sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(32px,6svh,64px)}
+  .hero h1{font-weight:500;font-size:clamp(40px,6.4vw,104px);letter-spacing:-.045em;line-height:1;max-width:none}
+  .hero-foot{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-top:clamp(28px,5svh,56px);padding-top:24px;border-top:1px solid var(--line)}
+  .hero-foot p.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:#3b3a36;max-width:46ch}
+  .cta{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  .cta .pill{height:48px;padding:0 22px;font-size:15px;background:var(--card)}
+  .cta .pill.solid{background:var(--ink)}
+  .cta .pill.solid:hover{background:var(--blue)}
+  .hero .meta-top{position:absolute;top:96px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between}
+  .hero-inner{will-change:transform,opacity}
+  .skills-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(24px,4svh,40px)}
+  .skills-row span{padding:8px 14px;border-radius:99px;background:var(--card);font-size:14px;font-weight:500}
+
+  /* sections */
+  section.block{position:relative;z-index:1;padding:clamp(96px,14vw,180px) var(--pad) 0}
+  .shead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(32px,5vw,64px)}
+  .shead h2{font-weight:500;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.04em;line-height:1}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .stats div{padding:28px 24px 0 0;border-right:1px solid var(--line);margin-right:24px}
+  .stats div:last-child{border-right:0;margin-right:0}
+  .stats b{display:block;font-weight:500;font-size:clamp(44px,5vw,76px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+  .stats p{margin-top:14px;color:var(--mute);font-size:15px;line-height:1.45;max-width:22ch}
+
+  /* work list */
+  .list{margin-top:-1px}
+  .row{display:grid;grid-template-columns:56px 1.4fr 1fr 1fr 24px;gap:24px;align-items:center;width:100%;text-align:left;padding:30px 12px;border-bottom:1px solid var(--line);position:relative;isolation:isolate}
+  .row::before{content:"";position:absolute;inset:0;background:var(--card);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+  .row:hover::before{transform:scaleY(1);transform-origin:top}
+  .row .t{font-weight:500;font-size:clamp(26px,2.8vw,40px);letter-spacing:-.04em;line-height:1.05;transition:transform .6s var(--ease)}
+  .row:hover .t{transform:translateX(10px)}
+  .row .c{color:var(--mute);font-size:15px;line-height:1.4}
+  .row .arr{font-size:18px;opacity:.35;transition:opacity .3s,transform .6s var(--ease)}
+  .row:hover .arr{opacity:1;transform:translate(3px,-3px)}
+  .row .thumb{display:none}
+  .preview{position:fixed;left:0;top:0;z-index:20;width:340px;aspect-ratio:4/3;pointer-events:none;opacity:0;transition:opacity .35s var(--ease)}
+  .preview.show{opacity:1}
+  .preview-in{position:absolute;inset:0;border-radius:14px;overflow:hidden;will-change:transform}
+  .preview .pv{position:absolute;inset:0;background:var(--tint);opacity:0;transition:opacity .35s}
+  .preview .pv.on{opacity:1}
+  .preview img{position:absolute;right:-4%;bottom:-8%;height:115%;mix-blend-mode:var(--blend,multiply)}
+
+  /* expertise */
+  .exp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .exp article{background:var(--card);border-radius:18px;padding:28px 28px 32px}
+  .exp .n{font-family:var(--mono);font-size:12px;color:var(--blue)}
+  .exp h3{font-weight:500;font-size:26px;letter-spacing:-.035em;margin:40px 0 18px}
+  .exp li{list-style:none;padding:11px 0;border-top:1px solid #e9e8e2;color:#3b3a36;font-size:15px}
+
+  /* about / contact */
+  .about{display:grid;grid-template-columns:1fr 1.5fr;gap:48px}
+  .about .txt p{font-size:clamp(20px,1.9vw,27px);line-height:1.42;letter-spacing:-.02em}
+  .about .txt p + p{margin-top:22px;font-size:18px;line-height:1.6;color:var(--mute);letter-spacing:0}
+  .contact{padding-bottom:clamp(80px,10vw,140px)}
+  .contact .big{display:inline-block;font-weight:500;font-size:clamp(28px,6vw,92px);letter-spacing:-.05em;line-height:1.05;position:relative;transition:color .4s;word-break:break-word}
+  .contact .big::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease)}
+  .contact .big:hover{color:var(--blue)}
+  .contact .big:hover::after{transform:scaleX(1);transform-origin:left}
+  .socials{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+  .socials a{display:flex;justify-content:space-between;padding:22px 24px 22px 0;border-right:1px solid var(--line);margin-right:24px;font-weight:500;transition:color .3s}
+  .socials a:last-child{border-right:0;margin-right:0}
+  .socials a:hover{color:var(--blue)}
+  .foot{display:flex;justify-content:space-between;padding:22px var(--pad);border-top:1px solid var(--line)}
+
+  /* case study */
+  .case{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;clip-path:inset(100% 0 0 0);visibility:hidden;
+    transition:clip-path .9s var(--ease),visibility 0s .9s}
+  .case.open{clip-path:inset(0);visibility:visible;transition:clip-path .9s var(--ease),visibility 0s}
+  .case-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:14px var(--pad);pointer-events:none}
+  .case-body{padding:72px var(--pad) 120px;max-width:1280px;margin:0 auto}
+  .case .up{transition-delay:calc(var(--d,0)*1ms + 250ms)}
+  .case h2{font-weight:500;font-size:clamp(48px,7.5vw,112px);letter-spacing:-.05em;line-height:.95;margin-top:16px}
+  .case .lead{font-size:clamp(19px,1.8vw,25px);line-height:1.4;letter-spacing:-.02em;max-width:38ch;margin-top:26px;color:#2b2a27}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+  .facts p:last-child{margin-top:8px;font-size:16px;line-height:1.4;font-weight:500}
+  .ccover{position:relative;margin-top:56px;aspect-ratio:16/8;border-radius:20px;overflow:hidden;background:var(--tint)}
+  .ccover img{position:absolute;right:0;bottom:-10%;height:125%;mix-blend-mode:var(--blend,multiply);will-change:transform}
+  .sec{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-top:clamp(64px,8vw,104px)}
+  .sec h3{font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:-.035em}
+  .sec .p{font-size:18px;line-height:1.65;color:#2b2a27}
+  .ol{list-style:none;border-top:1px solid var(--line)}
+  .ol li{display:grid;grid-template-columns:44px 1fr;padding:17px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.55}
+  .ol li span{font-family:var(--mono);font-size:12px;color:var(--blue);padding-top:5px}
+  .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .group{background:var(--card);border-radius:16px;padding:24px}
+  .group h4{font-weight:500;font-size:17px;letter-spacing:-.02em;margin-bottom:12px}
+  .group li{list-style:none;font-size:15px;line-height:1.5;color:#3b3a36;padding:8px 0;border-top:1px solid #ecebe6}
+  .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px}
+  .nums div{border-top:1px solid var(--ink);padding-top:16px}
+  .nums b{display:block;font-weight:500;font-size:44px;letter-spacing:-.045em;line-height:1}
+  .nums p{color:var(--mute);margin-top:10px;line-height:1.45;font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{padding:8px 14px;border-radius:99px;background:var(--card);font-size:14px;font-weight:500}
+  .next{display:block;width:100%;margin-top:clamp(96px,10vw,140px);padding:36px 0 0;border-top:1px solid var(--line);text-align:left}
+  .next b{display:block;font-weight:500;font-size:clamp(36px,5.4vw,80px);letter-spacing:-.05em;margin-top:12px;transition:color .4s,transform .7s var(--ease)}
+  .next:hover b{color:var(--blue);transform:translateX(14px)}
+
+  @media (max-width:900px){
+    .top nav .pill:not(.solid){display:none}
+    .hero .meta-top{top:80px}
+    .hero{height:135svh}
+    .hero .sticky{justify-content:center;padding-top:110px}
+    .hero h1{font-size:clamp(44px,13vw,64px)}
+    .skills-row span{font-size:13px;padding:7px 12px}
+    .hero-foot{grid-template-columns:1fr;gap:24px}
+    .cta{justify-content:flex-start}
+    .stats{grid-template-columns:1fr 1fr;row-gap:28px}
+    .stats div:nth-child(2){border-right:0;margin-right:0}
+    .row{grid-template-columns:1fr 24px;gap:6px 12px;padding:24px 0}
+    .row .i,.row .c.r{display:none}
+    .row .thumb{display:block;grid-column:1/-1;aspect-ratio:16/10;border-radius:14px;overflow:hidden;position:relative;background:var(--tint);margin-bottom:14px}
+    .row .thumb img{position:absolute;right:-4%;bottom:-8%;height:115%;mix-blend-mode:var(--blend,multiply)}
+    .row .t{grid-row:2;grid-column:1}.row .arr{grid-row:2;grid-column:2}
+    .row .c.k{grid-row:3;grid-column:1/-1}
+    .row::before{display:none}
+    .row:hover .t{transform:none}
+    .preview{display:none}
+    .exp{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr;gap:20px}
+    .socials{grid-template-columns:1fr}
+    .socials a{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
+    .facts{grid-template-columns:1fr 1fr}
+    .ccover{aspect-ratio:4/3}
+    .sec{grid-template-columns:1fr;gap:18px}
+    .case-body{padding-top:48px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important}
+    .line-mask > span,.up{transform:none!important;opacity:1!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="pill" href="#top" data-to="top"><span class="dot"></span>Zildjian Annesta</a>
+  <nav>
+    <a class="pill" href="#work" data-to="work">Project</a>
+    <a class="pill" href="#about" data-to="about">Tentang</a>
+    <a class="pill solid" href="#contact" data-to="contact">Kontak</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="sticky">
+      <div class="meta-top mono"><span>Portofolio — 2026</span></div>
+      <div class="hero-inner" id="heroInner">
+        <div class="skills-row" data-reveal>
+          <span class="up">Flutter Development</span><span class="up" style="--d:60">Quality Assurance</span><span class="up" style="--d:120">Project Support</span><span class="up" style="--d:180">Web &amp; Mobile</span>
+        </div>
+        <h1 data-reveal>
+          <span class="line-mask"><span>Software Engineer</span></span>
+          <span class="line-mask"><span style="--d:90">untuk produk</span></span>
+          <span class="line-mask"><span style="--d:180"><em>web dan mobile.</em></span></span>
+        </h1>
+        <div class="hero-foot" data-reveal>
+          <p class="lead up" style="--d:350">Saya Zildjian Putra Pratama Annesta, software engineer yang menangani siklus produk secara menyeluruh — dari analisis requirement, pengembangan aplikasi Flutter, pengujian, hingga rilis ke pengguna.</p>
+          <div class="cta up" style="--d:450">
+            <a class="pill solid" href="#work" data-to="work">Lihat project</a>
+            <a class="pill" href="#contact" data-to="contact">Hubungi saya</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="highlights">
+    <div class="stats" data-reveal>
+      <div class="up"><b data-count="6">6</b><p>Produk digital yang ditangani</p></div>
+      <div class="up" style="--d:80"><b data-count="10">10</b><p>Aplikasi Flutter yang dikembangkan</p></div>
+      <div class="up" style="--d:160"><b data-count="600" data-suffix="+">600+</b><p>Commit kode Flutter</p></div>
+      <div class="up" style="--d:240"><b data-count="24">24</b><p>Bulan, durasi proyek terpanjang</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="shead" data-reveal><h2 class="line-mask"><span>Project Terpilih</span></h2><span class="mono up">(01)</span></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="block" id="expertise">
+    <div class="shead" data-reveal><h2 class="line-mask"><span>Keahlian</span></h2><span class="mono up">(02)</span></div>
+    <div class="exp" data-reveal>
+      <article class="up"><span class="n">01</span><h3>Mobile Development</h3><ul>
+        <li>Flutter &amp; GetX</li><li>QR scanner &amp; ML Kit</li><li>Keamanan build rilis (R8, freeRASP)</li><li>Error monitoring dengan Sentry</li><li>Refactor &amp; perbaikan bug</li></ul></article>
+      <article class="up" style="--d:90"><span class="n">02</span><h3>Quality Assurance</h3><ul>
+        <li>Penyusunan test plan &amp; test case</li><li>Functional &amp; regression testing</li><li>Pengujian rilis Android &amp; iOS</li><li>Pelaporan dan verifikasi bug</li><li>Pengujian API &amp; integrasi</li></ul></article>
+      <article class="up" style="--d:180"><span class="n">03</span><h3>Project Support</h3><ul>
+        <li>Analisis &amp; dokumentasi requirement</li><li>Koordinasi klien dan tim pengembang</li><li>Monitoring timeline dan progres</li><li>Pendampingan UAT</li><li>Penyusunan dokumentasi proyek</li></ul></article>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="shead" data-reveal><h2 class="line-mask"><span>Tentang</span></h2><span class="mono up">(03)</span></div>
+    <div class="about" data-reveal>
+      <p class="mono up">Zildjian Putra<br>Pratama Annesta</p>
+      <div class="txt">
+        <p class="up">Saya seorang software engineer yang berfokus pada produk web dan mobile — mengembangkan aplikasi Flutter, menjaga kualitas melalui pengujian, dan mengawal proyek dari requirement hingga rilis.</p>
+        <p class="up" style="--d:100">Pengalaman saya mencakup platform agritech, aplikasi keanggotaan partai politik, sistem kepegawaian pemerintah daerah, aplikasi media nasional, hingga solusi anti-pemalsuan berbasis QR. Saya terbiasa menjembatani kebutuhan klien dengan tim teknis, dan memastikan setiap fitur teruji sebelum sampai ke pengguna.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="shead" data-reveal><h2 class="line-mask"><span>Kontak</span></h2><span class="mono up">(04)</span></div>
+    <div data-reveal>
+      <p class="mono up" style="margin-bottom:20px">Punya project atau peluang kerja sama?</p>
+      <span class="line-mask"><span style="--d:100"><a class="big" href="mailto:zildjianputra.pratama@gmail.com">zildjianputra.pratama@gmail.com</a></span></span>
+      <div class="socials up" style="--d:250">
+        <a href="https://www.linkedin.com/in/zildjian-putra-pratama-annesta-73a39022a/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a href="https://github.com/zildjiannesta" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+        <a href="https://instagram.com/zildjiannesta" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot mono"><span>© 2026 Zildjian Putra Pratama Annesta</span><a href="#top" data-to="top">Kembali ke atas ↑</a></footer>
+
+<div class="preview" id="preview" aria-hidden="true"><div class="preview-in" id="previewIn"></div></div>
+
+<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Studi kasus" data-lenis-prevent>
+  <div class="case-bar"><span class="pill" id="caseIdx"></span><button class="pill" id="caseClose">Tutup ✕</button></div>
+  <div class="case-body" id="caseBody"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const P = [
+  { id:"poktan", title:"Poktan 360", cat:"Agritech · SaaS", tint:"#e4ecdc", img:"shots/poktan.jpg",
+    role:"Project Support, QA", platform:"iOS, Android, Web", scale:"4 aplikasi, 1 backend",
+    lead:"Platform berlangganan untuk kelompok tani yang menyatukan informasi harga pangan, forum, berita, dan katalog hasil panen dalam satu ekosistem.",
+    problem:"Informasi, komunikasi, dan pemasaran kelompok tani tersebar di berbagai kanal. Data anggota, pelatihan, dan penyaluran bantuan masih dicatat secara manual, sementara hasil panen belum memiliki etalase yang terstruktur. Pemilik platform juga membutuhkan model berlangganan agar produk dapat digunakan oleh banyak kelompok tani.",
+    did:["Menyusun alur dan skenario pengujian untuk empat aplikasi yang berbagi satu backend.",
+         "Menguji aplikasi mobile iOS dan Android, meliputi harga komoditas, forum, e-katalog dengan chat, serta leaderboard poin.",
+         "Menguji web admin klien (konten dan statistik) dan web admin internal (paket langganan, voucher, dan invoice).",
+         "Mengoordinasikan kebutuhan dan progres pengembangan antara klien dan tim developer."],
+    features:[["Aplikasi Mobile",["Harga komoditas bulanan dan monitor harga nasional","Forum publik dan privat per komoditas","Berita dan agenda kelompok","E-Katalog hasil panen dengan lokasi kios dan chat","Leaderboard poin, Reward Center, dan kode referral"]],
+              ["Web Admin Klien",["Manajemen anggota","Pengelolaan berita, banner, dan agenda","Statistik dan dashboard KPI","Laporan aktivitas"]],
+              ["Web Admin Internal",["Data klien","Paket langganan dan fitur per paket","Voucher dan invoice","Pelacakan pembayaran"]]],
+    stack:["Flutter","Laravel","Angular"] },
+
+  { id:"parpol", title:"Parpol 360", cat:"Politik · SaaS", tint:"#e1e4f2", img:"shots/parpol.jpg",
+    role:"Project Support, QA", platform:"iOS, Android, Web", scale:"4 bulan pengembangan",
+    lead:"Platform keanggotaan dan kampanye partai politik, mulai dari kartu anggota digital hingga dashboard pemenangan per daerah pemilihan.",
+    problem:"Pendataan anggota dan relawan masih manual sehingga dukungan dan kinerja relawan sulit diverifikasi. Informasi partai tersebar melalui grup percakapan, dan penerima bantuan tidak tercatat dengan baik. Pemilik platform juga membutuhkan model berlangganan untuk melayani banyak partai.",
+    did:["Terlibat dalam penyusunan requirement: flow diagram, use case, wireframe, dan PRD sebelum tahap pengembangan.",
+         "Menguji alur aplikasi untuk lima peran pengguna: Admin, Caleg, Relawan, Pendukung, dan Guest.",
+         "Memvalidasi pemindaian KTA/KTP, jaringan referral, dan dashboard pemenangan per dapil.",
+         "Menguji pendaftaran berbayar melalui Midtrans serta alur persetujuan di web admin."],
+    features:[["Aplikasi Mobile",["Kartu Tanda Anggota digital dengan QR code","Multi Line Tracking: jaringan relawan melalui scan KTA atau kode referral","Dashboard pemenangan per dapil: target, pertumbuhan, dan demografi","Pencatatan penerima bantuan melalui scan KTP/KTA","Forum, Reward Center, dan leaderboard"]],
+              ["Web Admin Klien",["Persetujuan anggota dan relawan","Berita, agenda, dan moderasi forum","Laporan KPI per wilayah dengan ekspor data"]],
+              ["Web Admin Internal",["Data klien dan lisensi","Paket langganan dan invoice","Pengingat masa kontrak"]]],
+    nums:[["5","Peran pengguna dalam satu aplikasi"],["4","Aplikasi dari satu backend"],["4 bln","Dari requirement hingga rilis"]],
+    stack:["Flutter","Laravel","Angular","Midtrans"] },
+
+  { id:"sampang", title:"SIMPEG Sampang", cat:"Pemerintahan · Kepegawaian", tint:"#e2eee8", img:"shots/sampang.jpg",
+    role:"Project Support, QA", platform:"Web, Mobile", scale:"24 bulan, 6 modul",
+    lead:"Ekosistem kepegawaian ASN tanpa kertas untuk pemerintah kabupaten, terdiri dari enam modul yang terintegrasi dalam satu portal.",
+    problem:"Proses kepegawaian masih berbasis kertas: berkas menumpuk, absensi manual rawan disalahgunakan, pengajuan kenaikan pangkat harus bolak-balik antarinstansi, data kinerja tidak terpusat, dan penyusunan laporan memakan waktu.",
+    did:["Mendukung pengelolaan proyek jangka panjang dengan banyak modul yang saling terhubung.",
+         "Menguji alur pengajuan kenaikan pangkat hingga pembaruan SK pada data pegawai.",
+         "Menguji absensi elektronik, rekapitulasi per unit kerja, dan ekspor laporan.",
+         "Menjembatani kebutuhan admin kepegawaian dengan tim pengembang."],
+    features:[["SIMPEG",["Dashboard pengajuan masuk","Pengingat kenaikan pangkat dan pensiun","Rekap pegawai per unit kerja dengan ekspor Excel","Grafik berdasarkan jabatan, eselon, pendidikan, dan usia"]],
+              ["Layanan Daring",["e-Pangkat dan Si PAULINE: kenaikan pangkat elektronik","Pengajuan KARPEG, KARSU, KARIS, dan TASPEN","SIM-C: pengajuan cuti","SIKARDIMAN: login kerja jarak jauh terverifikasi"]],
+              ["Absensi & Kinerja",["Si ASEP: absensi kerja, apel, dan dinas luar","Si MANJA: manajemen kinerja terintegrasi SIASN BKN","Aplikasi mobile ASN: jam kehadiran dan kinerja bulanan"]]],
+    nums:[["6","Modul dalam satu portal"],["24 bln","Durasi proyek"]],
+    stack:["PHP Slim","AngularJS","MySQL","Flutter"] },
+
+  { id:"instanku", title:"INSTANku", cat:"Komunitas · Alumni", tint:"#e6e3f1", img:"shots/instanku.jpg",
+    role:"Project Support, QA", platform:"iOS, Android, Web", scale:"6 bulan pengembangan",
+    lead:"Aplikasi komunitas alumni dengan kartu anggota digital, pencarian alumni terdekat, event, percakapan, dan penggalangan dana.",
+    problem:"Alumni kehilangan kontak setelah lulus, undangan kegiatan tersebar di berbagai kanal, identitas anggota belum terverifikasi, dan penggalangan dana membutuhkan proses persetujuan serta pencatatan yang terkontrol.",
+    did:["Menguji verifikasi akun tiga tingkat beserta hak akses pada setiap tingkat.",
+         "Menguji fitur Near Me: peta alumni, radius pencarian, serta filter jurusan dan jarak.",
+         "Menguji alur penggalangan dana dari pengajuan, persetujuan admin, hingga riwayat donasi.",
+         "Mengoordinasikan kebutuhan dan progres klien selama enam bulan pengembangan."],
+    features:[["Aplikasi Mobile",["Kartu anggota digital dengan QR code","Verifikasi bertingkat: Unverified, Verified, Validated","Near Me: peta alumni terdekat","Chat teks, foto, dan dokumen","Portal event","Donasi dan penggalangan dana dengan riwayat transaksi"]],
+              ["Web Admin",["Verifikasi alumni","Manajemen event","Persetujuan penggalangan dana"]]],
+    nums:[["3","Tingkat verifikasi akun"],["6 bln","Durasi pengembangan"]],
+    stack:["Flutter","Laravel","Angular"] },
+
+  { id:"liputan6", title:"Liputan6", cat:"Media · Maintenance", tint:"#f4e4d8", img:"shots/liputan6.jpg",
+    role:"Quality Assurance", platform:"Android, iOS", scale:"Jul 2025 – Jun 2026, 5 kontrak",
+    lead:"Pemeliharaan aplikasi berita nasional: perbaikan tautan berbagi, kesiapan sistem operasi terbaru, dan dokumentasi API.",
+    problem:"Aplikasi dikembangkan vendor sebelumnya sejak 2019. Tautan berbagi membuka beranda alih-alih artikel, gambar berbagi kadang tidak termuat, aplikasi perlu memenuhi ketentuan Android 15 dan iOS 26, beberapa tab terasa lambat, dan API belum terdokumentasi.",
+    did:["Melakukan regression testing pada setiap kontrak sebelum rilis ke Play Store dan App Store.",
+         "Menguji tautan berbagi dan deep link (Copy Link, Share via, Instagram Stories) di aplikasi maupun web.",
+         "Memverifikasi kesiapan Android 15 (edge-to-edge, status bar mode gelap) dan iOS 26.",
+         "Menguji fitur baru: pencarian per kategori, Quick Read, personalisasi, dan tampilan error dengan retry."],
+    features:[["Perbaikan",["Tautan berbagi membawa ID artikel dan mendukung deep link","Gambar berbagi selalu termuat","Scroll lebih lancar di beranda dan tab kanal","Tampilan error dengan tombol muat ulang"]],
+              ["Fitur Baru",["Template Instagram Stories 9:16","Pencarian dengan tab Artikel, Foto, dan Video","Quick Read dan personalisasi urutan kanal"]],
+              ["Platform",["Target Android 15 dan modernisasi Gradle","Kesiapan iOS 26","Dokumentasi API dengan Apidog (OpenAPI)"]]],
+    nums:[["5","Kontrak pemeliharaan"],["±19","Endpoint API terdokumentasi"],["2","Akar masalah performa teridentifikasi"]],
+    stack:["Java (Android)","Swift (iOS)","Firebase","OneSignal","Apidog"] },
+
+  { id:"sequre", title:"SeQure · Qtrust", cat:"Anti-Pemalsuan · QR", tint:"#1f8f9b", blend:"normal", img:"shots/sequre.jpg",
+    role:"Project Support, QA, Flutter Developer", platform:"Android, iOS", scale:"10 aplikasi Flutter",
+    lead:"Solusi verifikasi keaslian produk berbasis QR, terdiri dari aplikasi konsumen dan rangkaian aplikasi operasional untuk kebutuhan lapangan.",
+    problem:"Peredaran produk palsu menurunkan kepercayaan terhadap merek. SeQure memiliki konsep stiker QR Copyproof dan membutuhkan aplikasi untuk konsumen, ditambah rangkaian aplikasi operasional (Qtrust) untuk proses QC, pengiriman, dan pemeriksaan di lapangan.",
+    did:["Melakukan pengujian aplikasi konsumen SeQure: pemindaian real-time, hasil verifikasi, poin loyalitas, dan riwayat pemindaian.",
+         "Mengembangkan 10 aplikasi Flutter Qtrust dengan lebih dari 600 commit — fitur baru, perbaikan bug, dan refactor.",
+         "Memperkuat keamanan build rilis: freeRASP, R8 dan obfuscation, FLAG_SECURE, serta memisahkan kredensial dari APK.",
+         "Meningkatkan stabilitas pemindai QR dan menerapkan error monitoring dengan Sentry."],
+    features:[["Aplikasi Konsumen SeQure",["Pemindaian QR real-time dengan deteksi otomatis","Hasil verifikasi dengan foto produk, merchant, dan tautan produk","Jumlah pemindaian per kode untuk mendeteksi pemindaian berulang","Poin loyalitas lintas merchant","Riwayat pemindaian"]],
+              ["Aplikasi Operasional Qtrust",["QC dan pengiriman suku cadang","Penolakan dan pemetaan suku cadang","Verifikasi produk oli untuk produsen dan penindakan","Pemeriksaan keamanan truk","Transporter, rute, dan surat jalan","Instalasi oleh teknisi"]]],
+    nums:[["10","Aplikasi Flutter"],["600+","Commit kode"],["2","Platform aplikasi konsumen"]],
+    stack:["Flutter","GetX","Mobile Scanner","ML Kit","Sentry","freeRASP","Kotlin","Swift"] },
+];
+const pad = n => String(n).padStart(2,"0");
+const $ = s => document.querySelector(s);
+const vars = p => `--tint:${p.tint};--blend:${p.blend||"multiply"}`;
+
+/* smooth scroll (Lenis, same library as the reference site) */
+const lenis = window.Lenis ? new Lenis({ lerp:.085, smoothWheel:true, wheelMultiplier:.95 }) : null;
+const easeIO = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+function go(id){
+  const y = id === "top" ? 0 : document.getElementById(id).getBoundingClientRect().top + scrollY - 40;
+  lenis ? lenis.scrollTo(y, { duration:1.6, easing:easeIO }) : scrollTo({ top:y, behavior:"smooth" });
+}
+document.querySelectorAll("[data-to]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); go(a.dataset.to); }));
+
+/* work list */
+$("#list").innerHTML = P.map((p,i) => `
+  <button class="row" data-open="${p.id}" data-i="${i}" data-reveal>
+    <div class="thumb" style="${vars(p)}"><img src="${p.img}" alt="" loading="lazy"></div>
+    <span class="mono i up">${pad(i+1)}</span>
+    <span class="t up" style="--d:60">${p.title}</span>
+    <span class="c k up" style="--d:120">${p.cat}</span>
+    <span class="c r up" style="--d:180">${p.role}</span>
+    <span class="arr up" style="--d:200">↗</span>
+  </button>`).join("");
+
+/* cursor-follow preview (desktop only) */
+const prev = $("#preview"), prevIn = $("#previewIn");
+prevIn.innerHTML = P.map(p => `<div class="pv" style="${vars(p)}"><img src="${p.img}" alt=""></div>`).join("");
+const pvs = [...prevIn.children];
+let mx = innerWidth/2, my = innerHeight/2, px = mx, py = my, sc = .85, hovering = false;
+addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive:true });
+document.querySelectorAll(".row").forEach(r => {
+  r.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse") return; pvs.forEach((v,k) => v.classList.toggle("on", k == r.dataset.i)); hovering = true; prev.classList.add("show"); });
+  r.addEventListener("pointerleave", () => { hovering = false; prev.classList.remove("show"); });
+});
+
+/* count-up */
+function countUp(el){
+  const n = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now();
+  const step = t => { const k = Math.min(1,(t-t0)/1600); el.textContent = Math.round(n*(1-Math.pow(1-k,4))) + suf; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* reveal: checked every frame so a fast jump never leaves blocks hidden */
+let pending = [...document.querySelectorAll("[data-reveal]")];
+function reveal(){
+  pending = pending.filter(el => {
+    if (el.getBoundingClientRect().top > innerHeight*.88) return true;
+    el.classList.add("on"); el.querySelectorAll("[data-count]").forEach(countUp); return false;
+  });
+}
+
+/* case study overlay */
+const caseEl = $("#case"), body = $("#caseBody");
+function renderCase(p){
+  const i = P.indexOf(p), nx = P[(i+1) % P.length];
+  $("#caseIdx").textContent = `${pad(i+1)} / ${pad(P.length)} — ${p.title}`;
+  body.innerHTML = `
+    <div class="intro-c">
+      <p class="mono up">${p.cat}</p>
+      <h2><span class="line-mask"><span style="--d:300">${p.title}</span></span></h2>
+      <p class="lead up" style="--d:120">${p.lead}</p>
+      <div class="facts up" style="--d:200">
+        <div><p class="mono">Peran</p><p>${p.role}</p></div>
+        <div><p class="mono">Platform</p><p>${p.platform}</p></div>
+        <div><p class="mono">Skala</p><p>${p.scale}</p></div>
+        <div><p class="mono">Teknologi</p><p>${p.stack.slice(0,3).join(", ")}</p></div>
+      </div>
+      <div class="ccover up" style="--d:280;${vars(p)}"><img id="ccImg" src="${p.img}" alt="Tampilan aplikasi ${p.title}"></div>
+    </div>
+    <div class="sec" data-creveal><h3 class="up">Latar Belakang</h3><p class="p up" style="--d:80">${p.problem}</p></div>
+    <div class="sec" data-creveal><h3 class="up">Peran &amp; Kontribusi</h3><ol class="ol up" style="--d:80">${p.did.map((d,k)=>`<li><span>${pad(k+1)}</span>${d}</li>`).join("")}</ol></div>
+    <div class="sec" data-creveal><h3 class="up">Fitur Utama</h3><div class="groups up" style="--d:80">${p.features.map(([h,l])=>`<div class="group"><h4>${h}</h4><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div>
+    ${p.nums ? `<div class="sec" data-creveal><h3 class="up">Dalam Angka</h3><div class="nums up" style="--d:80">${p.nums.map(([n,t])=>`<div><b>${n}</b><p>${t}</p></div>`).join("")}</div></div>` : ""}
+    <div class="sec" data-creveal><h3 class="up">Teknologi</h3><div class="tags up" style="--d:80">${p.stack.map(s=>`<span>${s}</span>`).join("")}</div></div>
+    <button class="next" data-open="${nx.id}"><span class="mono">Project berikutnya</span><b>${nx.title} →</b></button>`;
+}
+function caseReveal(){
+  caseEl.querySelectorAll("[data-creveal]:not(.on)").forEach(s => { if (s.getBoundingClientRect().top < innerHeight*.85) s.classList.add("on"); });
+  const img = $("#ccImg"); if (img) img.style.transform = `translateY(${Math.min(caseEl.scrollTop*.08, 60)}px)`;
+}
+caseEl.addEventListener("scroll", caseReveal, { passive:true });
+function openCase(id, push=true){
+  const p = P.find(x => x.id === id); if (!p) return;
+  hovering = false; prev.classList.remove("show");
+  const show = () => {
+    renderCase(p); caseEl.scrollTop = 0; caseEl.classList.add("open");
+    requestAnimationFrame(() => requestAnimationFrame(() => body.querySelector(".intro-c").classList.add("on")));
+    setTimeout(caseReveal, 400);
+  };
+  if (caseEl.classList.contains("open")) { caseEl.classList.remove("open"); setTimeout(show, 650); }
+  else { show(); lenis?.stop(); }
+  if (push) history.replaceState(null, "", "#" + id);
+}
+function closeCase(){ caseEl.classList.remove("open"); lenis?.start(); history.replaceState(null, "", location.pathname + location.search); }
+document.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) openCase(t.dataset.open); });
+$("#caseClose").onclick = closeCase;
+addEventListener("keydown", e => { if (e.key === "Escape" && caseEl.classList.contains("open")) closeCase(); });
+if (P.some(p => "#"+p.id === location.hash)) openCase(location.hash.slice(1), false);
+
+/* frame loop */
+const hero = $("#hero"), heroInner = $("#heroInner");
+function tick(t){
+  lenis?.raf(t);
+  const sy = lenis ? lenis.scroll : scrollY;
+  const p = Math.min(1, Math.max(0, sy / (hero.offsetHeight - innerHeight)));
+  heroInner.style.transform = `translateY(${-p*80}px)`;
+  heroInner.style.opacity = 1 - p*.9;
+  px += (mx - px) * .12; py += (my - py) * .12; sc += ((hovering ? 1 : .85) - sc) * .12;
+  prev.style.transform = `translate(${px + 28}px,${py - 130}px)`;
+  prevIn.style.transform = `rotate(${Math.max(-6, Math.min(6, (mx - px) * .05))}deg) scale(${sc})`;
+  if (pending.length) reveal();
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

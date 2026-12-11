@@ -1,0 +1,4 @@
+.claude
+.env.local
+.gitignore
+.playwright-mcp
